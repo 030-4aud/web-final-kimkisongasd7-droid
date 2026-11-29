@@ -10,9 +10,9 @@ const searchBtn = document.getElementById("search-btn");
 
 // 1. 원작 도서 검색 함수
 async function loadPlusOne(keyword) {
-  const key = getKey("LIBRARY_KEY");
+  const key = getKey("DATA_GO_KR_KEY");
   if (key === "") {
-    setState(result, "error", "이 폴더의 keys.js에 LIBRARY_KEY가 없습니다");
+    setState(result, "error", "이 폴더의 keys.js에 DATA_GO_KR_KEY가 없습니다");
     return;
   }
 
@@ -78,7 +78,7 @@ async function loadPlusOne(keyword) {
 
 // 2. 선택한 도서의 소장 도서관 조회 함수
 async function loadLibraries(isbn, targetBox) {
-  const key = getKey("LIBRARY_KEY");
+  const key = getKey("DATA_GO_KR_KEY");
   const region = regionSelect.value;
 
   targetBox.innerHTML = '<p class="lib-status">선택한 지역의 소장 도서관을 조회하는 중입니다...</p>';
