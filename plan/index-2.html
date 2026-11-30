@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<!--
+  기말 프로젝트 기획서 양식 : web-final/plan/index.html
+  1. 이 파일을 내 web-final 저장소의 plan 폴더 안에 둡니다(주소 https://내아이디.github.io/web-final/plan/).
+  2. TODO 주석이 붙은 곳마다, 노란 점선 상자(class="todo")를 지우고 내 내용을 씁니다.
+     (VS Code 확장 Todo Tree를 쓰면 TODO 줄이 한 목록으로 모입니다. 없으면 Ctrl+Shift+F로 TODO 검색)
+  3. 끝낸 TODO 주석 줄과 노란 상자는 지웁니다. 노란 상자가 남아 있으면 화면 맨 위에 "남은 TODO" 띠가 보입니다.
+  4. 그림 파일(call.png, sketch-board.jpg, sketch-plusone.jpg)은 이 index.html과 같은 plan 폴더에 넣습니다.
+     파일 이름이 src와 똑같으면 저절로 보입니다(대소문자와 확장자까지 같게).
+  5. 일곱 항목의 번호와 순서는 바꾸지 않습니다. 색과 글꼴 같은 디자인은 바꿔도 됩니다.
+  6. 대표 요청 주소의 키 자리에는 대문자 KEY라고 적습니다. 실제 키는 keys.js 한 곳에만 둡니다.
+  7. 다 쓰면 커밋, 동기화 ⇒ 13주차 수업 시작 전까지 저장소 주소와 기획서 주소를 LMS 과제로 제출합니다.
+-->
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>기획서 : 애니북 아카이브</title>
+  <style>
+    /* 기획서 양식 스타일 : 12주차 4차시 27장 예시와 같은 모양. 바꿔도 됩니다 */
+    :root { --deep: #1f3a68; --line: #d4dbe6; --head: #e8eef7; --bg: #f4f6fa; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 20px 28px 40px; background: var(--bg); color: #222; font-family: "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif; font-size: 17px; line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere; }
+    header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; border-bottom: 3px solid var(--deep); padding-bottom: 8px; margin-bottom: 16px; }
+    header h1 { font-size: 28px; margin: 0; color: var(--deep); }
+    header p { margin: 0; color: #555; overflow-wrap: anywhere; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; }
+    section { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px 18px 14px; min-width: 0; }
+    section.wide { grid-column: 1 / -1; }
+    h2 { font-size: 20px; margin: 0 0 8px; color: var(--deep); }
+    ul { margin: 0; padding-left: 22px; }
+    p { margin: 4px 0; }
+    .tbl { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 16px; }
+    th, td { border: 1px solid #c9d2e0; padding: 6px 8px; text-align: left; vertical-align: top; }
+    th { background: var(--head); white-space: nowrap; }
+    code { font-family: Consolas, "D2Coding", monospace; font-size: 15px; overflow-wrap: anywhere; }
+    figure { margin: 0; }
+    figure + figure { margin-top: 12px; }
+    figcaption { font-size: 15px; color: #555; margin-top: 4px; }
+    /* 주소창 모양 틀 : 주소 줄 + 캡처 그림 */
+    .shot { border: 1px solid #b8c2d2; border-radius: 6px; overflow: hidden; background: #fff; }
+    .shot .bar { background: #e9ecf1; padding: 4px 10px; font-family: Consolas, monospace; font-size: 14px; color: #333; overflow-wrap: anywhere; }
+    /* 그림 : 파일이 아직 없으면 빗금 상자로 보임 */
+    figure img { display: block; width: 100%; height: auto; min-height: 140px; max-height: 520px; object-fit: contain; background: repeating-linear-gradient(135deg, #fff 0 10px, #eef1f6 10px 20px); }
+    .sk { display: flex; gap: 12px; }
+    .sk figure { flex: 1; min-width: 0; margin-top: 0; }
+    /* TODO 상자 : 내 내용을 쓰면 지움 */
+    .todo { background: #fff4cc; border: 1px dashed #b38f00; border-radius: 4px; padding: 0 6px; color: #5c4700; }
+    #todo-left { display: none; background: #fff4cc; border: 2px solid #b38f00; border-radius: 8px; padding: 6px 14px; margin-bottom: 14px; color: #5c4700; font-weight: 700; }
+    @media (max-width: 760px) {
+      body { padding: 14px 14px 30px; }
+      .grid { grid-template-columns: 1fr; }
+      .sk { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <p id="todo-left"></p>
+
+  <header>
+    <h1>기말 프로젝트 기획서</h1>
+    <p><span>애니북 아카이브</span> / https://<span>kimkisongasd7-droid</span>.github.io/web-final/plan/</p>
+  </header>
+
+  <div class="grid">
+    <section id="s1">
+      <h2>1. 이름, GitHub 아이디, 사이트 이름</h2>
+    
+      <ul>
+        <li>이름 : <span>TODO 김기송</span></li>
+        <li>GitHub 아이디 : <span>kimkisongasd7-droid</span></li>
+        <li>사이트 이름 : <span>애니북 아카이브</span></li>
+      </ul>
+    </section>
+
+    <section id="s2">
+      <h2>2. 누구를 위한 사이트와 영화 사이트 계획</h2>
+      <p><b>한 줄</b> : <span>애니메이션 영화를 본 뒤 원작 도서나 설정집을 찾고 실제 도서관 소장·대출 정보를 한눈에 확인하려는 애니메이션 팬과 독서 모임 참여자를 위한 사이트입니다.</span></p>
+      <ul>
+        <li>보드 : <span>현재 상영 중 영화 카드 목록, 평점 배지, 제목 검색, 정렬(평점순 등), 찜하기 및 찜 목록 관리</span></li>
+        <li>박스오피스 : <span>어제 순위 10편과 포스터</span></li>
+        <li>상세 : <span> 장르, 상영시간, 줄거리</span></li>
+      </ul>
+    </section>
+
+    <section id="s3" class="wide">
+     
+      <h2>3. 플러스원 페이지 : <span>애니북 아카이브</span></h2>
+      <p><span>애니메이션 또는 원작 제목을 검색해 원작 도서 정보(표지, 저자, 출판사, ISBN)를 조회하고, 원하는 시·도 지역을 선택해 해당 도서를 소장한 주변 도서관 목록과 연락처·홈페이지까지 한 번에 연결하는 페이지입니다.</span></p>
+      <div class="tbl">
+        <table>
+          <thead>
+            <tr><th scope="col">API</th><th scope="col">제공기관</th><th scope="col">대표 요청 주소</th><th scope="col">키 이름</th><th scope="col">키 발급 상태</th></tr>
+          </thead>
+          <tbody>
+
+          <tr>
+            <td><span>도서검색 대표요청주소</span></td>
+            <td><span>도서관 정보나루</span></td>
+            <td><code><span>http://data4library.kr/api/srchBooks?authKey=KEY&keyword=[검색어]&pageNo=1&pageSize=10</span></code></td>
+            <td><code><span>LIBRARY_KEY</span></code></td>
+            <td><span>받음</span></td>
+          </tr>
+          <tr>
+            <td><span>도서 소장 도서관 검색 대표요청주소</span></td>
+            <td><span>도서관 정보나루</span></td>
+            <td><code><span>http://data4library.kr/api/libSrchByBook?authKey=KEY&isbn=[ISBN]&region=[지역코드]</span></code></td>
+            <td><code><span>LIBRARY_KEY</span></code></td>
+            <td><span>받음</span></td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="s4">
+      <h2>4. 주소창 호출 결과</h2>
+      <figure>
+        <div class="shot">
+          <div class="bar"><span >http://data4library.kr/api/srchBooks?authKey=KEY&keyword=[검색어]&pageNo=1&pageSize=10</span></div>
+          <img src="call.png" alt="주소창 호출 결과">
+        </div>
+        <figcaption>call.png : <span>도서검색 10건</span></figcaption>
+      </figure>
+      <figure>
+        <img src="console.png" alt="콘솔 fetch 성공 화면">
+        <figcaption>console.png : <span>TODO 카탈로그 밖 API일 때만, 개발자 도구 Console에서 fetch로 부른 응답이 빨간 오류 없이 보이는 화면</span></figcaption>
+      </figure>
+    </section>
+
+    <section id="s5">
+      <h2>5. 화면 스케치</h2>
+      <div class="sk">
+        <figure>
+          <img src="기획서3.png" alt="보드 화면 스케치" />
+          <figcaption>보드 : <span>상단 검색창·정렬·찜 모두 지우기와 하단 영화 포스터 카드 그리드(평점 배지, 제목, 연도, 찜 하트) 배치</span></figcaption>
+        </figure>
+        <figure>
+          <img src="기획서3.png" alt="보드 화면 스케치" />
+          <figcaption>플러스원 페이지 : <span>제목 검색창·지역 선택 드롭다운과 원작 도서 카드(표지, 작가정보, 소장 도서관 찾기 버튼 및 하위 도서관 목록)</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="s6">
+      <h2>6. 퍼뜨릴 계획과 받고 싶은 페이지</h2>
+      <ul>
+        <li>누구에게 : <span>애니메이션 동아리·모임 동료들과 원작 도서 추천 및 감상 공유를 즐기는 친구들</span></li>
+        <li>왜 쓸모 : <span>작품에 맞는 원작 도서를 찾고 도서관에서 빌릴 수 있는지 확인하는 과정을 한 웹페이지에서 빠르게 이어갈 수 있기 때문</span></li>
+        <li>받고 싶은 페이지 : <span>애니메이션 포스터·작품 소개 페이지 또는 지역별·주제별 추천 리스트 페이지</span></li>
+      </ul>
+    </section>
+
+    <section id="s7">
+      <h2>7. 13~15주차 일정과 위험, 대안</h2>
+      <ul>
+        <li>일정 : <span> 13주차 메인 보드(검색·정렬·필터·찜) 구현 및 연동 / 14주차 플러스원 페이지(`LIBRARY_KEY` 활용) 구현 및 스타일 정리 / 15주차 최종 점검 및 발표</span></li>
+        <li><span>검색 결과 0건 위험 및 대안 ⇒ 검색 결과가 0건일 경우 빈 결과 안내 메시지를 띄우기</span></li>
+        <li><span>API 호출 한도·응답 지연 위험 및 대안 ⇒ 키를 다시 받아 `keys.js` 교체</span></li>
+      </ul>
+    </section>
+  </div>
+
+  <script>
+    // 남은 TODO 상자 수를 화면 맨 위에 알려 줌(다 지우면 띠가 사라짐). 이 script는 지우지 않아도 됩니다
+    const left = document.querySelectorAll(".todo").length;
+    if (left > 0) {
+      const box = document.querySelector("#todo-left");
+      box.textContent = "남은 TODO " + left + "곳 : 노란 점선 상자를 내 내용으로 바꾸세요";
+      box.style.display = "block";
+    }
+  </script>
+</body>
+</html>
