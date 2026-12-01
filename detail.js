@@ -13,9 +13,9 @@ async function loadDetail() {
   }
   setState(detail, "loading", "영화 정보를 불러오는 중입니다.");
   try {
-    const data = await fetchJSON(tmdbUrl("movie/" + id));
+    const data = await fetchJSON(tmdbUrl("movie/" + id)); //common.js의함수
     setState(detail, "done", "");
-    const movie = toMovie(data);   // #3 영화 객체 모양(title, poster, rating, overview 등)
+    const movie = toMovie(data);   // #3 영화 객체 모양(title, poster, rating, overview 등) , common.js의함수
     document.title = movie.title;  // 브라우저 탭 제목
     // 포스터가 없으면 대체 표지(제목 첫 글자)
     let poster = `<div class="poster-fallback">${escapeHTML(movie.title[0])}</div>`;
@@ -39,6 +39,7 @@ async function loadDetail() {
         <p class="meta">상영시간 ${runtime}</p>
         <p>${escapeHTML(movie.overview)}</p>
       </div>`;
+      //meta?를 붙이는이유는...? css에도 meta는 없음.
     // TODO 필수 4: 목록에 없던 정보 2개 이상을 여기에(장르, 상영시간 등). 응답 data의 genres, runtime, tagline 등을 씁니다
   } catch (err) {
     setState(detail, "error", "영화 정보를 불러오지 못했습니다(" + err.message + ")");

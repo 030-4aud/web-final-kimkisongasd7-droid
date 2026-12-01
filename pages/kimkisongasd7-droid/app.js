@@ -49,7 +49,7 @@ async function loadPlusOne(keyword) {
       const isbn = escapeHTML(book.isbn13 || "");
       const imgUrl = escapeHTML(book.bookImageURL || "");
 
-      const coverHtml = imgUrl
+      const coverHtml = imgUrl                                    //디테일.js의 기본값을 없음으로 두는것과 다른 방식을 시도해봄.
         ? '<img src="' + imgUrl + '" alt="' + title + '">'        //위의 ""도 거짓
         : '<div class="no-img">표지 없음</div>';            //ex: 돈의 속성
 

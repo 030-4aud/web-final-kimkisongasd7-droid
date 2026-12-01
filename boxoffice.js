@@ -31,16 +31,13 @@ function renderBoxOffice(movies) {
           <h2>${escapeHTML(m.movieNm)}</h2>
           <p>개봉 ${escapeHTML(m.openDt.trim() || "정보 없음")}</p>
           <p>누적 관객 ${formatNumber(m.audiAcc)}명(어제 ${formatNumber(m.audiCnt)}명)</p>
-          <p class="bo-change">순위 변동 ${changeText(m)}</p>
+          <p class="bo-change">순위 변동 ${changeText(m)}</p>                                         
         </div>
       </li>`;
   }
   list.innerHTML = html;
   if (movies.length === 0) {
     setState(list, "empty", "어제 박스오피스 자료가 없습니다.");
-  }
-  if (movies.length === 0) {
-    setState(list, "empty", "어제 박스오피스 자료가 없습니다.")
   }
   matchPosters(movies);
 }
