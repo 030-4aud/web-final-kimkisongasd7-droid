@@ -4,6 +4,7 @@ const CONFIG = {
   SITE_NAME: "애니북 아카이브",   // 공용 헤더의 서비스 이름
   MY_ID: "kimkisongasd7-droid",       // 내 GitHub 아이디(소문자). 내 플러스원 메뉴가 pages/MY_ID/ 로 감
   PAGES: [                      // PR로 받아 Merge한 동료 페이지(받은 뒤 내가 한 줄씩 더함)
-    { id: "SH-TL", name: "영화 원작 찾기" }
+    { id: "SH-TL", name: "영화 원작 찾기" },
+    { id: "iyun31013-crypto", name: "BOX:Best" }
   ]
 };
