@@ -1,7 +1,7 @@
 /* 페이지: 플러스원(pages/kimkisongasd7-droid/index.html)   만든 사람: 김기송(kimkisongasd7-droid)
    맡은 기능: 플러스원 페이지(쓰는 API: 도서관 정보나루 API, 키 이름: LIBRARY_KEY)
    수업 밖 문법: 없음
-   생성형 AI 사용 기록: 없음 / 있으면 내 사이트 README.md의 생성형 AI 사용 내역에 */
+   생성형 AI 사용 기록: 있음 / 있으면 내 사이트 README.md의 생성형 AI 사용 내역에 */
 
 const result = document.getElementById("result");
 const searchInput = document.getElementById("q");
@@ -26,13 +26,13 @@ async function loadPlusOne(keyword) {
 
   // encodeURIComponent: 키 안에 특수기호가 섞여 있어도 인터넷 주소 규칙에 맞게 안전한 문자로 변환(인코딩)해줌.
   try {
-   const url = "https://data4library.kr/api/srchBooks?authKey=" + encodeURIComponent(key) +          // srchBooks기본주소+ 내 api ?는 여기서부터 조건시작
+   const url = "https://data4library.kr/api/srchBooks?authKey=" + encodeURIComponent(key) +         
       "&title=" + encodeURIComponent(keyword.trim()) +
-      "&pageNo=1&pageSize=10&format=json";          //1권부터10권까지
+      "&pageNo=1&pageSize=10&format=json";                     
 
-    const data = await fetchJSON(url);              //url주소로 인터넷요청 후 대기
-    const docs = (data.response && data.response.docs) ? data.response.docs : [];    //data 안에 response가 존재하고, 그 안에 docs(도서 목록)도 제대로 들어있는가?"를 먼저 확인합니다.
-                                                                                     //삼항연산자
+    const data = await fetchJSON(url);              
+    const docs = (data.response && data.response.docs) ? data.response.docs : [];  
+                                                                                     
     if (docs.length === 0) {
       setState(result, "empty", "찾은 원작 도서 결과가 없습니다.");
       return;
@@ -49,9 +49,9 @@ async function loadPlusOne(keyword) {
       const isbn = escapeHTML(book.isbn13 || "");
       const imgUrl = escapeHTML(book.bookImageURL || "");
 
-      const coverHtml = imgUrl                                    //디테일.js의 기본값을 없음으로 두는것과 다른 방식을 시도해봄.
-        ? '<img src="' + imgUrl + '" alt="' + title + '">'        //위의 ""도 거짓
-        : '<div class="no-img">표지 없음</div>';            //ex: 돈의 속성
+      const coverHtml = imgUrl                                  
+        ? '<img src="' + imgUrl + '" alt="' + title + '">'        
+        : '<div class="no-img">표지 없음</div>';                    //ex: 돈의 속성
 
       const libBtnHtml = isbn
         ? '<button type="button" class="lib-btn" data-isbn="' + isbn + '">소장 도서관 찾기</button>'

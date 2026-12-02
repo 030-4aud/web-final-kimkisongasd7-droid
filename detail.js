@@ -24,7 +24,7 @@ async function loadDetail() {
     }
     let genres = "정보없음";
     if (data.genres && data.genres.length > 0) {
-      genres = data.genres.map(g => g.name).join(", ");
+      genres = data.genres.map(g => g.name).join(", ");     //map을 돌며 장르객체 g를 통해 필요한 정보 g.name만 호출
     }
     let runtime = "정보없음";
     if (data.runtime > 0) {

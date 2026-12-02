@@ -3,12 +3,12 @@
    수업 밖 문법: 없음(있으면 그 줄 위에 // 출처: 주석)
    생성형 AI 사용 기록: 없음 / 있으면 README.md의 생성형 AI 사용 내역에 */
 function sortBy(list, key, desc) {
-    return [...list].sort((a, b) => {
+    return [...list].sort((a, b) => {   //sort는 음수면 a를 앞에
         let result = 0;
         if (typeof a[key] === "string") {
-            result = a[key].localeCompare(b[key]);
+            result = a[key].localeCompare(b[key]); //a가 먼저면 -1   1
         } else {
-            result = a[key] - b[key];
+            result = a[key] - b[key];     //-1
         }
         const sign = desc ? -1 : 1;
         return result * sign;
@@ -32,7 +32,7 @@ async function loadSearch(keyword){
 
 let movies = [];
 
-const liked = loadLiked();
+const liked = loadLiked();                                                                            //브라우저 저장소 공유
 
 
 

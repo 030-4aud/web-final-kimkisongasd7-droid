@@ -53,3 +53,8 @@
 
 ## 생성형 AI 사용 내역 (없으면 "없음")
 - 날짜, 질문 요지, 답변 요약, 채택 여부, 관련 파일 :
+1. 11-27, 도서관 정보나루 API(srchBooks)로 검색한 원작 도서의 ISBN을 이용해 소장 도서관 조회(libSrchByBook) 기능과 연결하는 방법을 질문 이후 이해를 못해 예시코드 요청, HTML 버튼에 data-isbn 속성을 추가해 ISBN 값을 저장하고, 부모 요소(#result)에 이벤트 위임(addEventListener)을 걸어 클릭 시 getAttribute("data-isbn")으로 값을 꺼내 loadLibraries(isbn, targetBox)를 호출하는 코드 제안, 채택, app.js
+
+2. 11-27, API 응답에 책 표지 이미지(bookImageURL)가 없는 경우 에러 없이 대체 화면을 보여주는 방법 및 보안 처리 | 답변 요약: escapeHTML로 이미지 주소를 안전하게 감싸고, 삼항 연산자(? :)를 사용해 imgUrl이 있으면 <img> 태그를, 없으면 <div class="no-img">표지 없음</div>을 출력하는 분기 처리 코드 제안 , 채택 , aoo.js
+
+2. 11-27, 고지 페이지 작성예시질문, 받은 답변을 토대로 작성, 채택, about.html
